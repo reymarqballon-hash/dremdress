@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>DreamDress — Elegant Fashion</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body class="landing-page">
+
+  <header class="navbar">
+    <div class="logo">Dream<span>Dress</span></div>
+    <div class="search-box">
+      <input type="text" placeholder="Search styles, occasions…" id="searchInput">
+      <button onclick="handleSearch()"><i class="fas fa-search"></i></button>
+    </div>
+  </header>
+
+  <main class="hero">
+    <div class="content" data-animate>
+      <p class="eyebrow">New Season 2026</p>
+      <h1>
+        Where Elegance<br>
+        Meets <span>Every</span><br>
+        Occasion
+      </h1>
+      <p class="subtitle">
+        Curated collections of modern, timeless dresses —
+        from casual chic to glamorous eveningwear.
+      </p>
+      <button class="btn" onclick="window.location.href='home.html'">
+        Explore Collection <i class="fas fa-arrow-right"></i>
+      </button>
+    </div>
+
+    <div class="login-box" data-animate-delay>
+      <h2>Welcome Back</h2>
+      <div class="input-group">
+        <i class="fas fa-envelope"></i>
+        <input type="email" id="loginEmail" placeholder="Email Address">
+      </div>
+      <div class="input-group">
+        <i class="fas fa-lock"></i>
+        <input type="password" id="loginPassword" placeholder="Password">
+      </div>
+      <div id="loginMsg" class="auth-msg"></div>
+      <button class="login-btn" onclick="handleLogin()">Sign In</button>
+      <p class="signup">
+        New to DreamDress?
+        <a href="register.html">Create an account</a>
+      </p>
+      <p class="social-text">Or continue with</p>
+      <div class="social-icons">
+        <i class="fab fa-facebook-f" title="Facebook"></i>
+        <i class="fab fa-google" title="Google"></i>
+        <i class="fab fa-instagram" title="Instagram"></i>
+      </div>
+    </div>
+  </main>
+
+  <script src="auth.js"></script>
+  <script>
+    function handleSearch() {
+      const q = document.getElementById('searchInput').value.trim();
+      if (q) window.location.href = `collection.html?search=${encodeURIComponent(q)}`;
+    }
+    document.getElementById('searchInput').addEventListener('keydown', e => {
+      if (e.key === 'Enter') handleSearch();
+    });
+
+    // Entry animations
+    document.querySelectorAll('[data-animate], [data-animate-delay]').forEach((el, i) => {
+      el.style.opacity = '0';
+      el.style.transform = 'translateY(30px)';
+      setTimeout(() => {
+        el.style.transition = 'all 0.8s cubic-bezier(0.16,1,0.3,1)';
+        el.style.opacity = '1';
+        el.style.transform = 'translateY(0)';
+      }, el.hasAttribute('data-animate-delay') ? 300 : 100);
+    });
+  </script>
+</body>
+</html>

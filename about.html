@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>About Us | DreamDress</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body class="inner">
+
+  <header class="navbar">
+    <div class="logo">Dream<span>Dress</span></div>
+    <nav>
+      <a href="home.html">Home</a>
+      <a href="about.html">About</a>
+      <a href="collection.html">Collection</a>
+      <a href="designs.html">Designs</a>
+      <a href="contact.html">Contact</a>
+    </nav>
+    <div class="navbar-right">
+      <div style="position:relative">
+        <i class="fas fa-shopping-bag" onclick="openCart()" title="Cart" style="cursor:pointer"></i>
+        <span id="cartBadge" style="display:none;position:absolute;top:-8px;right:-8px;background:var(--gold);color:#fff;font-size:10px;width:18px;height:18px;border-radius:50%;align-items:center;justify-content:center;font-weight:600"></span>
+      </div>
+      <i class="fas fa-sign-out-alt" onclick="Auth.logout()" title="Logout" style="font-size:14px;cursor:pointer"></i>
+    </div>
+  </header>
+
+  <!-- HERO BANNER -->
+  <section class="page-banner" style="background-image:linear-gradient(rgba(13,13,13,0.6),rgba(13,13,13,0.6)),url('https://images.unsplash.com/photo-1490481651871-ab68de25d43d?w=1600&q=80')">
+    <h1>About DreamDress</h1>
+    <p>Where Elegance Meets Every Occasion</p>
+  </section>
+
+  <!-- OUR STORY -->
+  <section class="about-story">
+    <div class="about-text">
+      <p class="section-label">Our Story</p>
+      <h2>Born from a Love of Fashion</h2>
+      <p>
+        DreamDress was created with a simple mission — to make every woman feel
+        confident, elegant, and beautiful. We bring together modern fashion trends
+        and timeless styles to create dresses perfect for every occasion.
+      </p>
+      <p>
+        From casual wear to glamorous evening gowns, our collections are designed
+        with comfort, quality, and sophistication in mind. We believe fashion
+        should not only look good but feel amazing too.
+      </p>
+      <a href="collection.html" class="btn" style="margin-top:12px">Shop Collection <i class="fas fa-arrow-right"></i></a>
+    </div>
+    <div class="about-visual">
+      <div class="about-visual-placeholder">👗</div>
+    </div>
+  </section>
+
+  <!-- NUMBERS -->
+  <section style="background:var(--black);padding:60px;display:grid;grid-template-columns:repeat(4,1fr);gap:24px;text-align:center">
+    <div>
+      <div style="font-family:var(--font-display);font-size:48px;color:var(--gold);margin-bottom:8px">500+</div>
+      <div style="font-size:12px;letter-spacing:2px;text-transform:uppercase;color:rgba(255,255,255,0.5)">Dress Styles</div>
+    </div>
+    <div>
+      <div style="font-family:var(--font-display);font-size:48px;color:var(--gold);margin-bottom:8px">12K+</div>
+      <div style="font-size:12px;letter-spacing:2px;text-transform:uppercase;color:rgba(255,255,255,0.5)">Happy Customers</div>
+    </div>
+    <div>
+      <div style="font-family:var(--font-display);font-size:48px;color:var(--gold);margin-bottom:8px">48</div>
+      <div style="font-size:12px;letter-spacing:2px;text-transform:uppercase;color:rgba(255,255,255,0.5)">Countries Shipped</div>
+    </div>
+    <div>
+      <div style="font-family:var(--font-display);font-size:48px;color:var(--gold);margin-bottom:8px">2018</div>
+      <div style="font-size:12px;letter-spacing:2px;text-transform:uppercase;color:rgba(255,255,255,0.5)">Founded</div>
+    </div>
+  </section>
+
+  <!-- SECOND STORY -->
+  <section class="about-story" style="flex-direction:row-reverse">
+    <div class="about-text">
+      <p class="section-label">Our Mission</p>
+      <h2>Fashion for Every Moment</h2>
+      <p>
+        We believe that the right dress can transform how you feel — giving you
+        the confidence to walk into any room and own it. That's why we put equal
+        care into every design, fabric choice, and finishing detail.
+      </p>
+      <p>
+        Our designers travel the world to source inspiration, bringing global
+        fashion trends back to you — with quality that lasts and prices that
+        don't compromise your lifestyle.
+      </p>
+    </div>
+    <div class="about-visual">
+      <div class="about-visual-placeholder" style="background:linear-gradient(135deg,#e8d5b7,#d4b896)">✨</div>
+    </div>
+  </section>
+
+  <!-- FEATURES -->
+  <section class="features-section">
+    <p class="section-label">Why Us</p>
+    <h2 class="section-title">Why Shop With DreamDress?</h2>
+    <div class="features-grid">
+      <div class="feature-card">
+        <div class="icon"><i class="fas fa-gem"></i></div>
+        <h3>Premium Quality</h3>
+        <p>Every dress is crafted from carefully selected fabrics with top-level finishing that stands the test of time.</p>
+      </div>
+      <div class="feature-card">
+        <div class="icon"><i class="fas fa-shipping-fast"></i></div>
+        <h3>Fast & Free Delivery</h3>
+        <p>Orders over $60 ship free, and we get your order to your door within 3–5 business days worldwide.</p>
+      </div>
+      <div class="feature-card">
+        <div class="icon"><i class="fas fa-heart"></i></div>
+        <h3>Made with Love</h3>
+        <p>Every design is created with passion, care, and an obsessive attention to detail that you'll feel when you wear it.</p>
+      </div>
+      <div class="feature-card">
+        <div class="icon"><i class="fas fa-undo"></i></div>
+        <h3>Easy Returns</h3>
+        <p>Not quite right? Return within 30 days for a full refund — no questions asked.</p>
+      </div>
+      <div class="feature-card">
+        <div class="icon"><i class="fas fa-lock"></i></div>
+        <h3>Secure Shopping</h3>
+        <p>Shop with confidence. Your data and payment information are always protected.</p>
+      </div>
+      <div class="feature-card">
+        <div class="icon"><i class="fas fa-headset"></i></div>
+        <h3>24/7 Support</h3>
+        <p>Our style team is always here to help — whether it's sizing advice or tracking your order.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div class="footer-bottom" style="border-top:1px solid rgba(255,255,255,0.06);padding-top:28px">
+      <span>© 2026 DreamDress. All Rights Reserved.</span>
+    </div>
+  </footer>
+
+  <!-- CART PANEL -->
+  <div class="cart-overlay" id="cartOverlay"></div>
+  <div class="cart-panel" id="cartPanel">
+    <div class="cart-panel-header">
+      <h3>Your Cart</h3>
+      <div class="cart-close" onclick="closeCart()"><i class="fas fa-times"></i></div>
+    </div>
+    <div class="cart-items" id="cartItems"></div>
+    <div class="cart-footer">
+      <div class="cart-total"><span>Total</span><span id="cartTotal">$0.00</span></div>
+      <button class="btn" style="width:100%;justify-content:center" onclick="showToast('Checkout coming soon!')">
+        Checkout <i class="fas fa-arrow-right"></i>
+      </button>
+    </div>
+  </div>
+
+  <script src="auth.js"></script>
+</body>
+</html>

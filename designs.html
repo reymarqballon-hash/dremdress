@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>DreamDress | Designs</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body class="inner">
+
+  <header class="navbar">
+    <div class="logo">Dream<span>Dress</span></div>
+    <nav>
+      <a href="home.html">Home</a>
+      <a href="about.html">About</a>
+      <a href="collection.html">Collection</a>
+      <a href="designs.html">Designs</a>
+      <a href="contact.html">Contact</a>
+    </nav>
+    <div class="navbar-right">
+      <div style="position:relative">
+        <i class="fas fa-shopping-bag" onclick="openCart()" title="Cart" style="cursor:pointer"></i>
+        <span id="cartBadge" style="display:none;position:absolute;top:-8px;right:-8px;background:var(--gold);color:#fff;font-size:10px;width:18px;height:18px;border-radius:50%;align-items:center;justify-content:center;font-weight:600"></span>
+      </div>
+      <i class="fas fa-sign-out-alt" onclick="Auth.logout()" title="Logout" style="font-size:14px;cursor:pointer"></i>
+    </div>
+  </header>
+
+  <!-- HERO -->
+  <section class="designs-hero">
+    <div class="designs-hero-text">
+      <p class="section-label">2026 Collection</p>
+      <h1>Fashion should be<br><em>Stylish and Fun</em></h1>
+      <p style="font-size:15px;color:var(--mid);line-height:1.7;margin-bottom:28px;max-width:440px">
+        Explore our curated design universe — from playful summer prints to refined evening silhouettes.
+      </p>
+      <a href="collection.html" class="btn">Shop Now <i class="fas fa-arrow-right"></i></a>
+    </div>
+    <div class="designs-hero-visual">👗</div>
+  </section>
+
+  <!-- ICON CATEGORIES -->
+  <section class="icon-categories">
+    <div class="icon-box" onclick="window.location.href='collection.html'">
+      <div class="circle"><i class="fas fa-tshirt"></i></div>
+      <p>Tops</p>
+    </div>
+    <div class="icon-box" onclick="window.location.href='collection.html'">
+      <div class="circle"><i class="fas fa-user-friends"></i></div>
+      <p>Dresses</p>
+    </div>
+    <div class="icon-box">
+      <div class="circle"><i class="fas fa-shopping-bag"></i></div>
+      <p>Bags</p>
+    </div>
+    <div class="icon-box">
+      <div class="circle"><i class="fas fa-shoe-prints"></i></div>
+      <p>Shoes</p>
+    </div>
+    <div class="icon-box">
+      <div class="circle"><i class="fas fa-gem"></i></div>
+      <p>Accessories</p>
+    </div>
+  </section>
+
+  <!-- POPULAR DESIGNS -->
+  <section class="popular-section">
+    <p class="section-label">Trending Now</p>
+    <h2 class="section-title">Popular Designs</h2>
+    <div class="designs-grid" id="popularGrid"></div>
+  </section>
+
+  <!-- SUMMER BANNER -->
+  <div class="summer-banner">
+    <div>
+      <h2>Summer Dress Collection</h2>
+      <p style="font-size:16px;color:rgba(255,255,255,0.72);margin-bottom:24px">Fresh prints, light fabrics, endless sunshine.</p>
+      <a href="collection.html?cat=Summer" class="btn">Explore Summer <i class="fas fa-sun"></i></a>
+    </div>
+  </div>
+
+  <!-- ALL PRODUCTS (filtered) -->
+  <section class="products-section" style="padding:60px">
+    <p class="section-label">Full Range</p>
+    <h2 class="section-title">All Designs</h2>
+    <div style="display:flex;justify-content:center;gap:12px;margin:24px 0 40px;flex-wrap:wrap" id="designFilterBtns">
+      <button class="btn active-filter" onclick="filterDesigns('All', this)" style="font-size:12px;padding:10px 20px">All</button>
+      <button class="btn btn-outline" onclick="filterDesigns('Summer', this)" style="font-size:12px;padding:10px 20px">Summer</button>
+      <button class="btn btn-outline" onclick="filterDesigns('Evening', this)" style="font-size:12px;padding:10px 20px">Evening</button>
+      <button class="btn btn-outline" onclick="filterDesigns('Party', this)" style="font-size:12px;padding:10px 20px">Party</button>
+      <button class="btn btn-outline" onclick="filterDesigns('Casual', this)" style="font-size:12px;padding:10px 20px">Casual</button>
+      <button class="btn btn-outline" onclick="filterDesigns('Work', this)" style="font-size:12px;padding:10px 20px">Work</button>
+    </div>
+    <div class="product-grid" id="allDesignsGrid"></div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div class="footer-bottom" style="border-top:1px solid rgba(255,255,255,0.06);padding-top:28px">
+      <span>© 2026 DreamDress. All Rights Reserved.</span>
+    </div>
+  </footer>
+
+  <!-- CART PANEL -->
+  <div class="cart-overlay" id="cartOverlay"></div>
+  <div class="cart-panel" id="cartPanel">
+    <div class="cart-panel-header">
+      <h3>Your Cart</h3>
+      <div class="cart-close" onclick="closeCart()"><i class="fas fa-times"></i></div>
+    </div>
+    <div class="cart-items" id="cartItems"></div>
+    <div class="cart-footer">
+      <div class="cart-total"><span>Total</span><span id="cartTotal">$0.00</span></div>
+      <button class="btn" style="width:100%;justify-content:center" onclick="showToast('Checkout coming soon!')">
+        Checkout <i class="fas fa-arrow-right"></i>
+      </button>
+    </div>
+  </div>
+
+  <script src="auth.js"></script>
+  <script>
+    // Popular: items with badge
+    document.getElementById('popularGrid').innerHTML = PRODUCTS
+      .filter(p => p.badge)
+      .map(p => buildProductCard(p))
+      .join('');
+
+    // All designs
+    function renderAll(cat) {
+      const items = cat === 'All' ? PRODUCTS : PRODUCTS.filter(p => p.category === cat);
+      document.getElementById('allDesignsGrid').innerHTML = items.map(p => buildProductCard(p)).join('');
+    }
+
+    renderAll('All');
+
+    function filterDesigns(cat, btn) {
+      document.querySelectorAll('#designFilterBtns button').forEach(b => {
+        b.className = 'btn btn-outline';
+        b.style.cssText = 'font-size:12px;padding:10px 20px';
+      });
+      btn.className = 'btn';
+      renderAll(cat);
+    }
+  </script>
+</body>
+</html>

@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>DreamDress | Home</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body class="inner">
+
+  <!-- NAVBAR -->
+  <header class="navbar">
+    <div class="logo">Dream<span>Dress</span></div>
+    <nav>
+      <a href="home.html">Home</a>
+      <a href="about.html">About</a>
+      <a href="collection.html">Collection</a>
+      <a href="designs.html">Designs</a>
+      <a href="contact.html">Contact</a>
+    </nav>
+    <div class="navbar-right">
+      <span id="userGreeting" style="font-size:13px;color:rgba(255,255,255,0.6)"></span>
+      <i class="fas fa-search" onclick="document.getElementById('searchModal').style.display='flex'" title="Search"></i>
+      <div style="position:relative">
+        <i class="fas fa-shopping-bag" onclick="openCart()" title="Cart"></i>
+        <span id="cartBadge" style="display:none;position:absolute;top:-8px;right:-8px;background:var(--gold);color:#fff;font-size:10px;width:18px;height:18px;border-radius:50%;align-items:center;justify-content:center;font-weight:600"></span>
+      </div>
+      <i class="fas fa-sign-out-alt" onclick="Auth.logout()" title="Logout" style="font-size:14px"></i>
+    </div>
+  </header>
+
+  <!-- HERO BANNER -->
+  <section style="height:72vh;background:linear-gradient(rgba(0,0,0,0.48),rgba(0,0,0,0.48)),url('https://images.unsplash.com/photo-1558769132-cb1aea458c5e?w=1600&q=80') center/cover;display:flex;align-items:center;padding-left:80px;color:#fff">
+    <div style="max-width:560px">
+      <p class="eyebrow">New Season 2026</p>
+      <h1 style="font-family:var(--font-display);font-size:clamp(36px,5vw,64px);line-height:1.1;margin-bottom:20px">
+        New Season<br>
+        <em style="color:var(--gold-light)">Elegant Dresses</em>
+      </h1>
+      <p style="font-size:16px;color:rgba(255,255,255,0.72);margin-bottom:32px;line-height:1.7">
+        Discover styles that make you stand out at every event.
+      </p>
+      <a href="collection.html" class="btn">Shop Collection <i class="fas fa-arrow-right"></i></a>
+    </div>
+  </section>
+
+  <!-- CATEGORIES -->
+  <section class="categories-section">
+    <p class="section-label">Browse by Style</p>
+    <h2 class="section-title">Shop by Category</h2>
+    <div class="category-grid">
+      <div class="category-card" onclick="window.location.href='collection.html?cat=Evening'">
+        <i class="fas fa-star"></i>
+        <h3>Evening Gowns</h3>
+        <p>Glamorous & refined</p>
+      </div>
+      <div class="category-card" onclick="window.location.href='collection.html?cat=Casual'">
+        <i class="fas fa-leaf"></i>
+        <h3>Casual Dresses</h3>
+        <p>Effortlessly chic</p>
+      </div>
+      <div class="category-card" onclick="window.location.href='collection.html?cat=Party'">
+        <i class="fas fa-glass-cheers"></i>
+        <h3>Party Wear</h3>
+        <p>Bold & vibrant</p>
+      </div>
+      <div class="category-card" onclick="window.location.href='collection.html?cat=Wedding'">
+        <i class="fas fa-heart"></i>
+        <h3>Wedding Styles</h3>
+        <p>Timeless elegance</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- FEATURED PRODUCTS -->
+  <section class="products-section">
+    <p class="section-label">Hand-picked</p>
+    <h2 class="section-title">Featured Dresses</h2>
+    <div class="product-grid" id="featuredGrid" style="margin-top:40px"></div>
+  </section>
+
+  <!-- AI ADVISOR -->
+  <section class="ai-advisor">
+    <p class="eyebrow" style="color:var(--gold-light)">Powered by AI</p>
+    <h2>Meet Aria, Your Style Advisor</h2>
+    <p>Tell Aria about your occasion and she'll find the perfect DreamDress for you.</p>
+    <div class="ai-chat">
+      <div class="ai-messages" id="aiMessages"></div>
+      <div class="ai-input-row">
+        <input id="aiInput" type="text" placeholder="e.g. I need a dress for a summer wedding…">
+        <button id="aiSendBtn">Ask Aria <i class="fas fa-paper-plane"></i></button>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div class="footer-grid">
+      <div>
+        <span class="logo">Dream<span style="color:var(--gold)">Dress</span></span>
+        <p class="footer-about">Making every woman feel confident, elegant, and beautiful — from casual chic to glamorous eveningwear.</p>
+      </div>
+      <div class="footer-col">
+        <h4>Shop</h4>
+        <a href="collection.html">All Dresses</a>
+        <a href="collection.html?cat=Evening">Evening</a>
+        <a href="collection.html?cat=Casual">Casual</a>
+        <a href="collection.html?cat=Party">Party</a>
+      </div>
+      <div class="footer-col">
+        <h4>Company</h4>
+        <a href="about.html">About Us</a>
+        <a href="contact.html">Contact</a>
+        <a href="designs.html">Designs</a>
+      </div>
+      <div class="footer-col">
+        <h4>Help</h4>
+        <a href="#">Shipping Info</a>
+        <a href="#">Returns</a>
+        <a href="#">Size Guide</a>
+        <a href="#">FAQ</a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 DreamDress. All Rights Reserved.</span>
+      <span>Made with ♥ for fashion lovers</span>
+    </div>
+  </footer>
+
+  <!-- CART PANEL -->
+  <div class="cart-overlay" id="cartOverlay"></div>
+  <div class="cart-panel" id="cartPanel">
+    <div class="cart-panel-header">
+      <h3>Your Cart</h3>
+      <div class="cart-close" onclick="closeCart()"><i class="fas fa-times"></i></div>
+    </div>
+    <div class="cart-items" id="cartItems"></div>
+    <div class="cart-footer">
+      <div class="cart-total">
+        <span>Total</span>
+        <span id="cartTotal">$0.00</span>
+      </div>
+      <button class="btn" style="width:100%;justify-content:center" onclick="showToast('Checkout coming soon!')">
+        Checkout <i class="fas fa-arrow-right"></i>
+      </button>
+    </div>
+  </div>
+
+  <!-- SEARCH MODAL -->
+  <div id="searchModal" style="display:none;position:fixed;inset:0;background:rgba(0,0,0,0.85);z-index:300;align-items:center;justify-content:center">
+    <div style="background:var(--cream);border-radius:12px;padding:40px;width:min(560px,90vw);position:relative">
+      <h3 style="font-family:var(--font-display);font-size:24px;margin-bottom:20px">Search Dresses</h3>
+      <div style="display:flex;gap:12px">
+        <input id="modalSearch" type="text" placeholder="Search by name, category…"
+          style="flex:1;border:1.5px solid rgba(0,0,0,0.12);border-radius:4px;padding:12px 16px;font-family:var(--font-body);font-size:14px;outline:none">
+        <button class="btn" onclick="doSearch()">Search</button>
+      </div>
+      <button onclick="document.getElementById('searchModal').style.display='none'"
+        style="position:absolute;top:16px;right:16px;background:none;border:none;font-size:18px;cursor:pointer;color:var(--mid)">
+        <i class="fas fa-times"></i>
+      </button>
+    </div>
+  </div>
+
+  <script src="auth.js"></script>
+  <script>
+    // Render featured products (first 8)
+    const grid = document.getElementById('featuredGrid');
+    if (grid) {
+      grid.innerHTML = PRODUCTS.slice(0, 8).map(p => buildProductCard(p)).join('');
+    }
+
+    function doSearch() {
+      const q = document.getElementById('modalSearch').value.trim();
+      if (q) window.location.href = `collection.html?search=${encodeURIComponent(q)}`;
+    }
+
+    document.getElementById('modalSearch')?.addEventListener('keydown', e => {
+      if (e.key === 'Enter') doSearch();
+      if (e.key === 'Escape') document.getElementById('searchModal').style.display = 'none';
+    });
+  </script>
+</body>
+</html>

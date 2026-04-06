@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Create Account | DreamDress</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body class="landing-page">
+
+  <header class="navbar">
+    <div class="logo">Dream<span>Dress</span></div>
+    <div class="search-box" style="opacity:0;pointer-events:none"></div>
+  </header>
+
+  <section class="register-section">
+    <div class="register-box">
+      <h2>Create Account</h2>
+      <p class="sub">Join DreamDress and discover your perfect style</p>
+
+      <div class="input-group">
+        <i class="fas fa-user"></i>
+        <input type="text" id="regName" placeholder="Full Name">
+      </div>
+      <div class="input-group">
+        <i class="fas fa-envelope"></i>
+        <input type="email" id="regEmail" placeholder="Email Address">
+      </div>
+      <div class="input-group">
+        <i class="fas fa-lock"></i>
+        <input type="password" id="regPass" placeholder="Password (min. 6 characters)">
+      </div>
+      <div class="input-group">
+        <i class="fas fa-shield-alt"></i>
+        <input type="password" id="regPass2" placeholder="Confirm Password">
+      </div>
+
+      <div id="regMsg" class="auth-msg"></div>
+
+      <button class="register-btn" onclick="handleRegister()">Create Account</button>
+
+      <p class="login-link">
+        Already have an account?
+        <a href="index.html">Sign in</a>
+      </p>
+
+      <p class="social-text">Or sign up with</p>
+      <div class="social-icons">
+        <i class="fab fa-facebook-f" title="Facebook"></i>
+        <i class="fab fa-google" title="Google"></i>
+        <i class="fab fa-instagram" title="Instagram"></i>
+      </div>
+    </div>
+  </section>
+
+  <script src="auth.js"></script>
+  <script>
+    // Allow Enter key
+    document.querySelectorAll('input').forEach(inp => {
+      inp.addEventListener('keydown', e => { if (e.key === 'Enter') handleRegister(); });
+    });
+  </script>
+</body>
+</html>

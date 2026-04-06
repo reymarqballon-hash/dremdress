@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Contact Us | DreamDress</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body class="inner">
+
+  <header class="navbar">
+    <div class="logo">Dream<span>Dress</span></div>
+    <nav>
+      <a href="home.html">Home</a>
+      <a href="about.html">About</a>
+      <a href="collection.html">Collection</a>
+      <a href="designs.html">Designs</a>
+      <a href="contact.html">Contact</a>
+    </nav>
+    <div class="navbar-right">
+      <div style="position:relative">
+        <i class="fas fa-shopping-bag" onclick="openCart()" title="Cart" style="cursor:pointer"></i>
+        <span id="cartBadge" style="display:none;position:absolute;top:-8px;right:-8px;background:var(--gold);color:#fff;font-size:10px;width:18px;height:18px;border-radius:50%;align-items:center;justify-content:center;font-weight:600"></span>
+      </div>
+      <i class="fas fa-sign-out-alt" onclick="Auth.logout()" title="Logout" style="font-size:14px;cursor:pointer"></i>
+    </div>
+  </header>
+
+  <section class="contact-layout">
+
+    <!-- LEFT VISUAL -->
+    <div class="contact-visual"></div>
+
+    <!-- RIGHT CONTENT -->
+    <div class="contact-content">
+      <p class="section-label">Get in Touch</p>
+      <h1>Contact Us</h1>
+      <p class="sub-h">We'd love to hear from you — style questions, orders, or just a hello.</p>
+
+      <div class="contact-form">
+        <div class="form-row">
+          <div class="form-field">
+            <label>First Name</label>
+            <input type="text" id="firstName" placeholder="Jane">
+          </div>
+          <div class="form-field">
+            <label>Last Name</label>
+            <input type="text" id="lastName" placeholder="Doe">
+          </div>
+        </div>
+
+        <div class="form-field">
+          <label>Email Address</label>
+          <input type="email" id="contactEmail" placeholder="jane@example.com">
+        </div>
+
+        <div class="form-field">
+          <label>Subject</label>
+          <select id="contactSubject">
+            <option value="">Select a topic…</option>
+            <option>Order Enquiry</option>
+            <option>Returns & Exchanges</option>
+            <option>Styling Advice</option>
+            <option>Wholesale</option>
+            <option>Other</option>
+          </select>
+        </div>
+
+        <div class="form-field">
+          <label>Message</label>
+          <textarea id="contactMessage" rows="5" placeholder="Write your message here…"></textarea>
+        </div>
+
+        <div id="contactMsg" class="auth-msg" style="background:none;text-align:left;padding:0"></div>
+
+        <div style="display:flex;gap:16px;align-items:center">
+          <button class="btn" onclick="handleContact()">
+            Send Message <i class="fas fa-paper-plane"></i>
+          </button>
+          <span id="sendingIndicator" style="display:none;font-size:13px;color:var(--mid)">
+            <i class="fas fa-spinner fa-spin"></i> Sending…
+          </span>
+        </div>
+      </div>
+
+      <!-- DETAILS -->
+      <div class="contact-details">
+        <div class="detail-item">
+          <i class="fas fa-envelope"></i>
+          <h4>Email</h4>
+          <p>support@dreamdress.com</p>
+        </div>
+        <div class="detail-item">
+          <i class="fas fa-map-marker-alt"></i>
+          <h4>Location</h4>
+          <p>New York, USA</p>
+        </div>
+        <div class="detail-item">
+          <i class="fas fa-clock"></i>
+          <h4>Hours</h4>
+          <p>Mon–Fri, 9am–6pm EST</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- AI ADVISOR ON CONTACT PAGE -->
+  <section class="ai-advisor">
+    <p class="eyebrow" style="color:var(--gold-light)">Instant Help</p>
+    <h2>Ask Aria Anything</h2>
+    <p>Get instant answers about sizing, styling, and our collections from our AI advisor.</p>
+    <div class="ai-chat">
+      <div class="ai-messages" id="aiMessages"></div>
+      <div class="ai-input-row">
+        <input id="aiInput" type="text" placeholder="e.g. What size should I order for a UK 12?">
+        <button id="aiSendBtn">Ask Aria <i class="fas fa-paper-plane"></i></button>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div class="footer-bottom" style="border-top:1px solid rgba(255,255,255,0.06);padding-top:28px">
+      <span>© 2026 DreamDress. All Rights Reserved.</span>
+    </div>
+  </footer>
+
+  <!-- CART PANEL -->
+  <div class="cart-overlay" id="cartOverlay"></div>
+  <div class="cart-panel" id="cartPanel">
+    <div class="cart-panel-header">
+      <h3>Your Cart</h3>
+      <div class="cart-close" onclick="closeCart()"><i class="fas fa-times"></i></div>
+    </div>
+    <div class="cart-items" id="cartItems"></div>
+    <div class="cart-footer">
+      <div class="cart-total"><span>Total</span><span id="cartTotal">$0.00</span></div>
+      <button class="btn" style="width:100%;justify-content:center" onclick="showToast('Checkout coming soon!')">
+        Checkout <i class="fas fa-arrow-right"></i>
+      </button>
+    </div>
+  </div>
+
+  <script src="auth.js"></script>
+  <script>
+    async function handleContact() {
+      const first = document.getElementById('firstName').value.trim();
+      const last  = document.getElementById('lastName').value.trim();
+      const email = document.getElementById('contactEmail').value.trim();
+      const subj  = document.getElementById('contactSubject').value;
+      const msg   = document.getElementById('contactMessage').value.trim();
+      const msgEl = document.getElementById('contactMsg');
+      const spin  = document.getElementById('sendingIndicator');
+
+      if (!first || !email || !msg) {
+        msgEl.textContent = 'Please fill in Name, Email, and Message.';
+        msgEl.className = 'auth-msg error';
+        msgEl.style.background = 'rgba(231,76,60,0.08)';
+        msgEl.style.padding = '8px 12px';
+        msgEl.style.borderRadius = '4px';
+        return;
+      }
+
+      // Save to localStorage (backend)
+      const contacts = DB.get('contacts') || [];
+      contacts.push({ first, last, email, subj, msg, date: new Date().toISOString() });
+      DB.set('contacts', contacts);
+
+      spin.style.display = 'inline';
+
+      // Generate AI auto-reply
+      try {
+        const res = await fetch('https://api.anthropic.com/v1/messages', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            model: 'claude-sonnet-4-20250514',
+            max_tokens: 1000,
+            system: 'You are a customer support representative for DreamDress, an elegant women\'s fashion boutique. Write a warm, professional auto-reply email acknowledging their message. Keep it under 60 words. Sign off as "The DreamDress Team".',
+            messages: [{ role: 'user', content: `Customer: ${first} ${last}\nSubject: ${subj || 'General'}\nMessage: ${msg}` }]
+          })
+        });
+        const data = await res.json();
+        const reply = data.content?.[0]?.text || '';
+        if (reply) DB.set('lastAutoReply', reply);
+      } catch {}
+
+      spin.style.display = 'none';
+      msgEl.textContent = '✓ Message sent! We\'ll get back to you within 24 hours.';
+      msgEl.className = 'auth-msg success';
+      msgEl.style.background = 'rgba(92,184,92,0.08)';
+      msgEl.style.padding = '8px 12px';
+      msgEl.style.borderRadius = '4px';
+
+      // Reset
+      ['firstName','lastName','contactEmail','contactMessage'].forEach(id => {
+        const el = document.getElementById(id);
+        if (el) el.value = '';
+      });
+      document.getElementById('contactSubject').value = '';
+    }
+  </script>
+</body>
+</html>
